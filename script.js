@@ -157,4 +157,7 @@ newChat.addEventListener("click", () => {
     preview.classList.add("hidden");
     chat.querySelectorAll(".row").forEach((el) => el.remove());
     welcome.style.display = "";
-});    
+});  
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js' );  
+}  
