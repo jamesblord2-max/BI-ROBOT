@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="witdh=device-width, initial-scale=1.0">
+    <title>BEYOND INTELLIGENCE</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="app">
+            <header>
+                <div class="brand">Beyond Intelligence <span>BI</span></div>
+                <button id="newChat">+ New chat</button>
+            </header>
+            
+            <main id="chat">
+                <div class="welcome" id="welcome">
+                <div class="logo">BI</div>
+                <h2>How can I help you today?</h2>
+                <p>Ask me anything, or attach a photo.</p>
+                </div>
+                </main>
+
+                <div class="composer">
+                    <div id="preview" class="preview hidden">
+                        <img id="previewImg" alt="">
+                        <button id="removeImg" title="Remove">&times;</button>
+                    </div>
+                    <div class="box">
+                        <button id="attachBtn" title="Attach photo">+</button>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <textarea id="userInput" rows="1" placeholder="Message BI..."></textarea>
+                        <button id="sendButton" title="send">&uarr;</button>
+                    </div>
+                    <p class="note">BI can make mistakes. Created by ESCOBAR.</p>
+                </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
