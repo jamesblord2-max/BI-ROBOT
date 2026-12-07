@@ -23,7 +23,7 @@ export default async (req) => {
           method: 'POST',
           headers: {
               'Content-Type': 'application/json',
-              'Authorisation': 'bearer ' + process.env.OPENROUTER_API_KEY
+              'Authorization': 'bearer ' + process.env.OPENROUTER_API_KEY
           },
           body: JSON.stringify({ model: 'openrouter/free', messages: toMessages(contents) })
         });
