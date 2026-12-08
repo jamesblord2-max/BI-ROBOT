@@ -1,5 +1,5 @@
 self.addEventListener( 'install', () => self.skipWaiting());
 self.addEventListener( 'activate', e => e.waitUntil(clients.claim()));
 self.addEventListener( 'fetch', e => {
-    e.respondWidth(fetch(e.request));
+    e.respondWith(fetch(e.request));
 });    
