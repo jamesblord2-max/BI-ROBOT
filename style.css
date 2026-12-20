@@ -109,3 +109,4 @@ header {
 #sendButton:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .note { text-align: center; font-size: 12px; opacity: 0.5; margin-top: 8px; }
+#micBtn { width: 36px; height: 36px; border: none; border-radius: 50%; cursor: pointer; background: #3a3a3a; color: #fff; }

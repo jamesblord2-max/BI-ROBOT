@@ -161,3 +161,32 @@ newChat.addEventListener("click", () => {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js' );  
 }  
+// CHANGE THIS to the id of your message input box
+const INPUT_ID = 'userinput';
+
+const micBtn = document.getElementById('micBtn');
+const msgInput = document.getElementById(INPUT_ID);
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (!SR) {
+    micBtn.style.display = 'none';
+} else {
+  const rec = new SR();
+  rec.lang = 'en-NG';
+  rec.interimResults = true;
+  let listening = false;
+  
+  micBtn.onclick = () => {
+      if (listening) rec.stop();
+      else rec.start();
+  };
+  
+  rec.onstart = () => { listening = true; micBtn.textContent = '⏹️'; };
+  rec.onend = () => { listening = false; micBtn.textContent = '🎤'; };
+  rec.onresult = (e) => {
+      let text = '';
+      for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+      msgInput.value = text;
+  };
+  rec.onerror = (e) => alert('Mic error: ' + e.error);
+}     
